@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=3 uid="uid://dmtyds542m1ya"]
+
+[ext_resource type="PackedScene" uid="uid://dracnu35tmjga" path="res://01_Scenes/MainSqueeze_LittleGuy.tscn" id="1_m36o4"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_m36o4"]
+
+[node name="MainScene" type="Node3D"]
+
+[node name="MainSqueeze_LittleGuy" parent="." instance=ExtResource("1_m36o4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0647805, 1.19209e-07, 0.0685062)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.810931, 0.413758, -0.413758, 0, 0.707107, 0.707107, 0.585142, -0.573415, 0.573415, -7, 9, 5)
+light_color = Color(0.980311, 0.659087, 0.668063, 1)
+shadow_enabled = true
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.86928, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+shape = SubResource("WorldBoundaryShape3D_m36o4")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+size = Vector3(32.49, 1.065, 27.32)
